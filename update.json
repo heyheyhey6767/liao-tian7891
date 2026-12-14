@@ -1,9 +1,9 @@
 {
   "versionCode": 7892,
   "versionName": "7892",
-  "apkUrl": "https://gbemkxwizbceqmsrerix.supabase.co/storage/v1/object/public/app-releases/releases/birdforum-7892.apk",
+  "apkUrl": "https://heyheyhey6767.github.io/liao-tian7891/birdforum-7892.apk",
   "sha256": "96575986de330a668384163ebdc16320e96ebfa9ddac7cd344982f9ca20f47f3",
   "size": 8952863,
   "crypto": "eea466faa16b5f29",
-  "notes": "频道隔离+加密升级(随机盐/60万次PBKDF2);前端轻量混淆+加密壳;网页端PWA(可安装/离线开缓存页);App自更新链路启用;请群友同步升级并更新房间密钥"
+  "notes": "频道隔离+加密升级;网页端PWA;APK改由GitHub Pages托管,与消息后端流量隔离;请群友升级并更新房间密钥"
 }
