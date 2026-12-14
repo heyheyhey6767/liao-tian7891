@@ -1,0 +1,15 @@
+{
+  "name": "小鸟贴吧 · 社区留言板",
+  "short_name": "小鸟贴吧",
+  "description": "加密频道的社区留言板，支持离线打开缓存页面",
+  "start_url": "./heyhey.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#2563EB",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
