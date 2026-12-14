@@ -2,7 +2,7 @@
  * 原则：只缓存同源静态外壳（页面/图标/update.json），离线可打开缓存页面。
  * 绝不缓存跨源的 Supabase API / Storage 媒体，避免缓存加密内容与多耗流量。
  */
-const CACHE = 'birdforum-shell-v2';
+const CACHE = 'birdforum-shell-v3';
 const SHELL = ['./heyhey.html', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -27,14 +27,18 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== self.location.origin) return; // 跨源请求完全不接管
 
   const path = url.pathname;
-  // 更新清单：网络优先，保证版本号即时；失败回缓存
+  // 更新清单：网络优先，保证版本号即时；失败回缓存。
+  // 页面请求带时间戳参数（update.json?t=...），缓存键统一去掉查询串，避免每次请求都新增一条缓存
   if (path.endsWith('/update.json')) {
+    const key = new URL(req.url);
+    key.search = '';
+    const cacheKey = key.href;
     e.respondWith(
       fetch(req).then(res => {
         const copy = res.clone();
-        caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+        caches.open(CACHE).then(c => c.put(cacheKey, copy)).catch(() => {});
         return res;
-      }).catch(() => caches.match(req))
+      }).catch(() => caches.match(cacheKey))
     );
     return;
   }
