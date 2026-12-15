@@ -2,7 +2,7 @@
  * 原则：只缓存同源静态外壳（页面/图标/update.json），离线可打开缓存页面。
  * 绝不缓存跨源的 Supabase API / Storage 媒体，避免缓存加密内容与多耗流量。
  */
-const CACHE = 'birdforum-shell-v3';
+const CACHE = 'birdforum-shell-v4';
 const SHELL = ['./heyhey.html', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
