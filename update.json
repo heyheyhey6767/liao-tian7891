@@ -1,10 +1,10 @@
 {
-  "versionCode": 7895,
-  "versionName": "7895",
-  "apkUrl": "https://heyheyhey6767.github.io/liao-tian7891/birdforum-7895.apk",
-  "sha256": "b53e0ebf0c68ef05705771e1a1f006dd736443cd0862ab33a72d092f18a66a2e",
+  "versionCode": 7896,
+  "versionName": "7896",
+  "apkUrl": "https://heyheyhey6767.github.io/liao-tian7891/birdforum-7896.apk",
+  "sha256": "b5d7ebdfb2964b642b3ac97d0722a42f55c891d7e1aeb9a56d60bd2dd2dfa5a4",
   "size": 8952863,
   "crypto": "eea466faa16b5f29",
-  "minVersionCode": 7895,
-  "notes": "修复自动更新判定、支持强制更新、更新来源白名单、外链隔离、断网重试页与缓存省流"
+  "minVersionCode": 7896,
+  "notes": "缓存与同步全面升级：增量单请求、乱序漏收补回、断线/回前台自动补收、自适应省流轮询、发送幂等防重复、SW 不再误删附件缓存"
 }

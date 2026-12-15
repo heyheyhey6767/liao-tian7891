@@ -2,8 +2,13 @@
  * 原则：只缓存同源静态外壳（页面/图标/update.json），离线可打开缓存页面。
  * 绝不缓存跨源的 Supabase API / Storage 媒体，避免缓存加密内容与多耗流量。
  */
-const CACHE = 'birdforum-shell-v5';
+const CACHE = 'birdforum-shell-v6';
 const SHELL = ['./heyhey.html', './icon-192.png', './icon-512.png'];
+/* 只清理本 SW 自己历代的 shell 缓存。
+   绝不能 caches.keys() 全删：页面里的 A5 密文缓存（tieba-cipher-*）也在同一个
+   CacheStorage 命名空间里，旧版 activate 把它一起删了，导致每次 SW 升级后
+   附件密文缓存全部失效、重复下载，白白多花流量。 */
+const SHELL_PREFIX = 'birdforum-shell-v';
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
@@ -15,7 +20,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE && k.indexOf(SHELL_PREFIX) === 0).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
