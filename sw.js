@@ -2,7 +2,7 @@
  * 原则：只缓存同源静态外壳（页面/图标/update.json），离线可打开缓存页面。
  * 绝不缓存跨源的 Supabase API / Storage 媒体，避免缓存加密内容与多耗流量。
  */
-const CACHE = 'birdforum-shell-v6';
+const CACHE = 'birdforum-shell-v7';
 const SHELL = ['./heyhey.html', './icon-192.png', './icon-512.png'];
 /* 只清理本 SW 自己历代的 shell 缓存。
    绝不能 caches.keys() 全删：页面里的 A5 密文缓存（tieba-cipher-*）也在同一个
